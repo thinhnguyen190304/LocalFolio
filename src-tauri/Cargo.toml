@@ -1,0 +1,36 @@
+[package]
+name = "giay-to-gon-nhe"
+version = "0.1.0"
+description = "Giay to gon nhe - bo cong cu xu ly giay to & file offline"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "giay_to_gon_nhe_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif", "tiff"] }
+rayon = "1"
+webp = { version = "0.3", optional = true }
+
+[features]
+# WebP lossy đầu ra dùng crate `webp` (libwebp, biên dịch C). Nếu môi trường không build được,
+# build với `--no-default-features` để dùng phương án B (chỉ đọc WebP, xuất JPG/PNG).
+default = ["webp-lossy"]
+webp-lossy = ["dep:webp"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

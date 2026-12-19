@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# log build c?c b?
+cargo-check.log
+cargo-test.log
+
+# Kết quả xuất thử / test trong fixtures (tạo lại bằng script, không cần commit)
+fixtures/*_chinh-sua.pdf
+fixtures/*_da-che.pdf
+fixtures/*_sua-chu.pdf
+fixtures/*_tach/
+fixtures/_smoke_out*

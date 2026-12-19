@@ -1,0 +1,225 @@
+{
+  "results": [
+    {
+      "name": "TN4: thả thư mục -> quét đủ 51 ảnh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN4: job chạy xong qua Channel + Rayon",
+      "ok": true,
+      "detail": "49/51"
+    },
+    {
+      "name": "TN4: báo 2 file lỗi (HEIC + file hỏng)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN4: ghi đúng 49 file _da-xu-ly.jpg, không ghi đè (a + a (2))",
+      "ok": true,
+      "detail": "outputs=49"
+    },
+    {
+      "name": "TN4: file hỏng/HEIC không tạo output",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN1: chuẩn hóa 2 ảnh + preview SVG hiển thị đủ 2 ảnh, nút Xuất bật",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN1: ảnh EXIF Orientation=6 được xoay đúng chiều khi chuẩn hóa (900×560)",
+      "ok": true,
+      "detail": "{\"w\":900,\"h\":560,\"n\":2}"
+    },
+    {
+      "name": "TN2: pdf.js nạp 2 file, render thumbnail (5 canvas)",
+      "ok": true,
+      "detail": "canvas=5"
+    },
+    {
+      "name": "TN2: xoay + xóa trang cập nhật danh sách (còn 4 trang)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN2: báo lỗi khoảng trang vượt quá số trang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN2: chặn PDF mã hóa (06-cam-copy.pdf)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN2: chặn PDF có mật khẩu, không thêm trang rác",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN3: chưa có khung che thì nút Xuất bị khóa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN3: kéo chuột vẽ được 2 khung che",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN3: bấm vào khung để xóa (còn 1 khung)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN3: có khung che thì nút Xuất bật",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN3: khung che được lưu theo từng trang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: pdf.js nhận diện được các đoạn chữ trên trang",
+      "ok": true,
+      "detail": "chunks=11"
+    },
+    {
+      "name": "Sửa chữ: rê chuột lên dòng 'Số CCCD' -> sáng khung gợi ý đúng dòng",
+      "ok": true,
+      "detail": "cao=13px"
+    },
+    {
+      "name": "Sửa chữ: bấm đúng dòng 'Số CCCD' mở đúng biểu mẫu sửa (không nhảy sang dòng khác)",
+      "ok": true,
+      "detail": "Số CCCD: 001099012345"
+    },
+    {
+      "name": "Sửa chữ: tự nhận đúng phông gốc của dòng (Be Vietnam Pro, 11pt, không đậm, không nghiêng)",
+      "ok": true,
+      "detail": "font=bevietnam bold=false italic=false size=11"
+    },
+    {
+      "name": "Sửa chữ: khung 'đang chọn' nằm đúng dòng vừa bấm",
+      "ok": true,
+      "detail": "top=349"
+    },
+    {
+      "name": "Sửa chữ: áp dụng thay thế -> overlay hiện chữ mới + badge '1 thay đổi'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: mặc định tắt 'Tự thu cỡ chữ' sau khi áp dụng",
+      "ok": true,
+      "detail": "autoFit=false"
+    },
+    {
+      "name": "Sửa chữ: chữ mới dài hơn nhưng mặc định vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ)",
+      "ok": true,
+      "detail": "size=11 overlayFontPx=9.6"
+    },
+    {
+      "name": "Sửa chữ: khung chọn bao trọn cả chữ mới tràn ra ngoài ô che cũ",
+      "ok": true,
+      "detail": "{\"fw\":178,\"bw\":173.2,\"cw\":123.2,\"contains\":true}"
+    },
+    {
+      "name": "Sửa chữ: tick 'Tự thu cỡ chữ' -> tự thu 11pt → nhỏ hơn cho vừa dòng cũ, rồi tự tắt ô",
+      "ok": true,
+      "detail": "size=7.7 overlayFontPx=6.7 autoFit=false"
+    },
+    {
+      "name": "Sửa chữ: chỉnh cỡ chữ tay (12pt) rồi Cập nhật -> giữ đúng 12pt (không bị thu về 4pt)",
+      "ok": true,
+      "detail": "size=12 overlayFontPx=10.5"
+    },
+    {
+      "name": "Sửa chữ (kiểu Word): bôi đen 'chào' trong 'chào bạn' + bấm nút B -> chỉ 'chào' thành đậm",
+      "ok": true,
+      "detail": "{\"found\":true,\"weight\":\"700\",\"html\":\"<span style=\\\"font-weight: bold;\\\">chào</span> bạn\"}"
+    },
+    {
+      "name": "Sửa chữ: trên trang 'chào' đậm (700) + 'bạn' thường (400) trong cùng 1 dòng — đúng ví dụ của bồ",
+      "ok": true,
+      "detail": "{\"text\":\"chào bạn\",\"runs\":[{\"t\":\"chào\",\"w\":\"700\",\"fs\":\"normal\"},{\"t\":\" bạn\",\"w\":\"400\",\"fs\":\"normal\"}]}"
+    },
+    {
+      "name": "Sửa chữ (kiểu Word): bôi đen 'bạn' + bấm nút I -> 'bạn' in nghiêng, 'chào' vẫn đậm",
+      "ok": true,
+      "detail": "editor={\"found\":true,\"style\":\"italic\"} overlay=[{\"t\":\"chào\",\"w\":\"700\",\"fs\":\"normal\"},{\"t\":\" \",\"w\":\"400\",\"fs\":\"normal\"},{\"t\":\"bạn\",\"w\":\"400\",\"fs\":\"italic\"}]"
+    },
+    {
+      "name": "Sửa chữ (kiểu Word): bôi đen 'chào' + chọn cỡ 18pt -> 'chào' to gấp 1.5 lần 'bạn' (12pt)",
+      "ok": true,
+      "detail": "chào=15.72369305200914 bạn=10.482462034672759"
+    },
+    {
+      "name": "Sửa chữ (kiểu Word): không bôi đen gì + bấm B -> CẢ ĐOẠN đậm 700; bấm lần nữa -> CẢ ĐOẠN thường 400",
+      "ok": true,
+      "detail": "lần1=[\"700\",\"700\",\"700\"] lần2=[\"400\",\"400\",\"400\"]"
+    },
+    {
+      "name": "Sửa chữ: chế độ 'Thêm chữ' -> bấm vào trang tạo chữ mới",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: cập nhật nội dung chữ thêm mới hiển thị trên overlay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: 'Xóa thay đổi này' hoạt động (còn 1 thay đổi)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: trang xoay sẵn 90° được cảnh báo rõ, không cho sửa trực tiếp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sửa chữ: 'Kính g' + 'ửi: …' (2 mảnh khác font) được gộp liền — bấm phần sau chọn cả dòng",
+      "ok": true,
+      "detail": "Kính gửi: ông Nguyễn Văn An"
+    },
+    {
+      "name": "Sửa chữ: 'n ă m' do pdf.js chèn dấu cách được sửa thành 'năm' (không còn 'n ă m')",
+      "ok": true,
+      "detail": "năm 2026 là năm kiểm thử"
+    },
+    {
+      "name": "Sửa chữ: tự nhận phông 'Có chân' (Times-like) cho dòng Times thường 12pt",
+      "ok": true,
+      "detail": "font=serif bold=false italic=false size=12"
+    },
+    {
+      "name": "Sửa chữ: tự nhận đúng dòng in đậm (Times Bold 14pt)",
+      "ok": true,
+      "detail": "font=serif bold=true size=14"
+    },
+    {
+      "name": "Sửa chữ (kiểu Word): dòng gốc in đậm -> không bôi đen gì + bấm B: CẢ ĐOẠN thành nét thường (400), giữ cỡ 14pt",
+      "ok": true,
+      "detail": "editor=[\"400\"] overlay=[\"400\"] size=14 autoFit=false"
+    },
+    {
+      "name": "Sửa chữ: cả đoạn đậm + chữ dài thêm -> TOÀN BỘ in đậm đồng nhất (không sót phần nhạt)",
+      "ok": true,
+      "detail": "{\"n\":1,\"weights\":[\"700\"],\"text\":\"TỔNG CỘNG: 1.000.000 VNĐ (đã sửa dài hơn)\"}"
+    },
+    {
+      "name": "Không có lỗi console/exception trong toàn bộ luồng",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

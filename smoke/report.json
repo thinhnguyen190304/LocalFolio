@@ -1,0 +1,86 @@
+{
+  "target": "http://tauri.localhost/",
+  "results": [
+    {
+      "name": "Sidebar có đủ 5 tab",
+      "ok": true,
+      "detail": "tabCount=5"
+    },
+    {
+      "name": "Tiêu đề cửa sổ",
+      "ok": true,
+      "detail": "Giấy tờ gọn nhẹ"
+    },
+    {
+      "name": "Đã chụp ảnh 5 tab",
+      "ok": true,
+      "detail": "smoke/tab-1..5.png"
+    },
+    {
+      "name": "Tab 'Sửa chữ PDF' hiển thị màn hình chờ thả file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN4: có ô tự nhập cạnh dài tối đa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TN4: tự nhập 1600 px -> gợi ý cập nhật 'tối đa 1600 px'",
+      "ok": true,
+      "detail": "Ảnh nào có cạnh dài hơn 1600 px sẽ được thu nhỏ về tối đa 1600 px (giữ đúng tỷ lệ). Nhập 0 để giữ nguyên kích "
+    },
+    {
+      "name": "TN4: bấm preset 2560 px -> xóa ô tự nhập, gợi ý theo 2560 px",
+      "ok": true,
+      "detail": "val='' hint=Ảnh nào có cạnh dài hơn 2560 px sẽ được thu nhỏ về tối đa 25"
+    },
+    {
+      "name": "TN4: nhập 99999 px -> cảnh báo & kẹp dùng 30000 px",
+      "ok": true,
+      "detail": "Chỉ nhận từ 16 đến 30000 px — đang dùng 30000 px. Nhập 0 để giữ nguyên kích thước gốc."
+    },
+    {
+      "name": "TN4: nhập 0 -> giữ nguyên kích thước gốc; nút Xóa quay lại preset 2560 px",
+      "ok": true,
+      "detail": "hintZero=Giữ nguyên kích thước gốc, chỉ nén chất lượng. afterClear=Ảnh nào có cạnh dài hơn 2560 px sẽ được thu nhỏ về tối đa 25"
+    },
+    {
+      "name": "IPC app_capabilities",
+      "ok": true,
+      "detail": "{\"webpOutput\":true}"
+    },
+    {
+      "name": "IPC stat_file",
+      "ok": true,
+      "detail": "{\"size\":16274,\"mtimeMs\":1797640357384}"
+    },
+    {
+      "name": "IPC read_file (Raw IPC trả ArrayBuffer)",
+      "ok": true,
+      "detail": "ipc=16274 disk=16274"
+    },
+    {
+      "name": "IPC write_file (Raw body + header x-path)",
+      "ok": true,
+      "detail": "D:/Documents/LocalFolio/fixtures/_smoke_out.pdf"
+    },
+    {
+      "name": "write_file không ghi đè (tự thêm ' (2)')",
+      "ok": true,
+      "detail": "D:/Documents/LocalFolio/fixtures\\_smoke_out (2).pdf"
+    },
+    {
+      "name": "IPC scan_images thư mục ảnh",
+      "ok": true,
+      "detail": "entries=51 unsupported=1"
+    },
+    {
+      "name": "Không có lỗi console/exception trong webview",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

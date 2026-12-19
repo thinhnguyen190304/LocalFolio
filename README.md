@@ -1,6 +1,6 @@
-# Giấy tờ gọn nhẹ · LocalFolio
+# LocalFolio
 
-App desktop Windows **offline hoàn toàn** để xử lý giấy tờ & file hằng ngày — **Tauri v2 + React + TypeScript + Rust**. File không rời khỏi máy, không tài khoản, không cần internet.
+Bộ công cụ xử lý giấy tờ & file **offline hoàn toàn** trên Windows (Tauri v2 + React + TypeScript + Rust) — tên thân thiện: “Giấy tờ gọn nhẹ”. File không rời khỏi máy, không tài khoản, không cần internet.
 
 Giấy phép mã nguồn: **MIT** ([`LICENSE`](LICENSE)) · © 2026 ThinhNguyen.
 
@@ -10,8 +10,8 @@ Bản phát hành mới nhất nằm ở mục **[Releases](../../releases/lates
 
 | File | Dùng khi nào |
 |---|---|
-| `Giay-to-gon-nhe_0.1.0_portable.exe` | Bản portable — tải về chạy ngay, không cần cài. |
-| `Giay-to-gon-nhe_0.1.0_x64-setup.exe` | Bộ cài NSIS cho Windows 10/11 64-bit (có shortcut + mục gỡ cài trong Settings). |
+| `LocalFolio_0.1.0_portable.exe` | Bản portable — tải về chạy ngay, không cần cài. |
+| `LocalFolio_0.1.0_x64-setup.exe` | Bộ cài NSIS cho Windows 10/11 64-bit — cài riêng cho user hiện tại vào `%LOCALAPPDATA%\LocalFolio` (không cần quyền admin), có shortcut Start Menu + mục gỡ cài trong Settings. |
 
 Yêu cầu: Windows 10/11 64-bit + **WebView2 Runtime** (Windows 11 có sẵn; bộ cài tự tải WebView2 nếu máy thiếu).
 
@@ -36,7 +36,7 @@ npm install
 npm run tauri dev     # chạy dev
 npm test              # 91 unit test frontend (vitest)
 npm run build         # tsc --noEmit + vite build
-npm run tauri build   # ra exe portable + bộ cài NSIS
+npm run tauri build   # ra src-tauri/target/release/LocalFolio.exe + bộ cài NSIS LocalFolio_0.1.0_x64-setup.exe
 cargo test --lib      # 15 test Rust (chạy trong src-tauri)
 ```
 

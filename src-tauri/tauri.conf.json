@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Giay to gon nhe",
+  "productName": "LocalFolio",
+  "mainBinaryName": "LocalFolio",
   "version": "0.1.0",
   "identifier": "vn.giayto.gonnhe",
   "build": {
@@ -12,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "Giấy tờ gọn nhẹ",
+        "title": "LocalFolio",
         "width": 1260,
         "height": 840,
         "minWidth": 1040,
@@ -29,6 +30,11 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
     "shortDescription": "Bộ công cụ xử lý giấy tờ & file offline",
     "longDescription": "Ghép 2 mặt giấy tờ lên A4 kèm watermark, chỉnh trang PDF, che thông tin nhạy cảm và nén/đổi định dạng ảnh hàng loạt. Toàn bộ xử lý ngay trên máy, không gửi file lên mạng.",
     "icon": [

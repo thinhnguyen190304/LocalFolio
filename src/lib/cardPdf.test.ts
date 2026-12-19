@@ -36,7 +36,7 @@ describe("buildCardPdf", () => {
     expect(width).toBeCloseTo(A4_PT.w, 1);
     expect(height).toBeCloseTo(A4_PT.h, 1);
     expect(loaded.getTitle()).toBe("Giấy tờ ghép A4");
-    expect(loaded.getCreator()).toBe("Giấy tờ gọn nhẹ");
+    expect(loaded.getCreator()).toBe("LocalFolio");
   });
 
   it("không lỗi khi tắt watermark hoặc watermark rỗng", async () => {

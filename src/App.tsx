@@ -30,7 +30,7 @@ export default function App() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-semibold tracking-tight text-slate-900">Giấy tờ gọn nhẹ</p>
+              <p className="truncate text-[15px] font-semibold tracking-tight text-slate-900">LocalFolio</p>
               <p className="truncate text-[11px] text-slate-400">Bộ công cụ giấy tờ offline</p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function App() {
                 File không rời khỏi máy bạn. Không tài khoản, không tải lên, không cần internet.
               </p>
             </div>
-            <p className="mt-3 text-center text-[10px] text-slate-400">Phiên bản 0.1.0 · Windows</p>
+            <p className="mt-3 text-center text-[10px] text-slate-400">Phiên bản 0.1.0 · MIT · Windows</p>
           </div>
         </aside>
 

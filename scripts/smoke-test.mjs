@@ -90,7 +90,7 @@ for (let i = 0; i < 60; i += 1) {
 check("Sidebar có đủ 5 tab", tabCount === 5, `tabCount=${tabCount}`);
 
 const title = await cdp.eval(`document.title`);
-check("Tiêu đề cửa sổ", title === "Giấy tờ gọn nhẹ", title);
+check("Tiêu đề cửa sổ", title === "LocalFolio", title);
 
 // Chụp ảnh từng tab
 const tabNames = ["card-a4", "pdf-pages", "pdf-edit", "redact", "images"];

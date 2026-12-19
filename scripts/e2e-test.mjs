@@ -4,7 +4,7 @@
 //
 // Cách dùng (chạy từ file, KHÔNG nhúng mã JS vào lệnh PowerShell — Windows Defender có thể báo nhầm ClickFix):
 //   $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9222"
-//   Start-Process src-tauri\target\release\giay-to-gon-nhe.exe
+//   Start-Process src-tauri\target\release\LocalFolio.exe
 //   node scripts/e2e-test.mjs
 //
 // Lưu ý: các nút mở hộp thoại Save/Open gốc của Windows (Xuất PDF ở TN1/TN2/TN3, chọn file…) không được tự động hoá

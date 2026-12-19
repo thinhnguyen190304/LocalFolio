@@ -1,6 +1,6 @@
 # Giấy phép bên thứ ba (Third-party notices)
 
-Mã nguồn của **LocalFolio / Giấy tờ gọn nhẹ** phát hành theo giấy phép **MIT** — xem [`LICENSE`](LICENSE).
+Mã nguồn của **LocalFolio** phát hành theo giấy phép **MIT** — xem [`LICENSE`](LICENSE).
 
 Các thư viện và tài nguyên bên dưới được dùng trong app và giữ giấy phép riêng của tác giả gốc:
 

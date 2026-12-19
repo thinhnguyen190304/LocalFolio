@@ -6,6 +6,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+cargo-check.log
+cargo-test.log
 
 node_modules
 dist
@@ -22,10 +24,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# log build c?c b?
-cargo-check.log
-cargo-test.log
 
 # Kết quả xuất thử / test trong fixtures (tạo lại bằng script, không cần commit)
 fixtures/*_chinh-sua.pdf

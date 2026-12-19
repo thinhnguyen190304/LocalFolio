@@ -2,9 +2,9 @@ import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
 import { normalizeAngle } from "../utils";
 
 /** Cạnh tối đa (px) của ảnh trang render — chặn trang khổng lồ / zoom lớn làm treo canvas. */
-export const VIEWER_MAX_DIM = 4200;
+const VIEWER_MAX_DIM = 4200;
 /** Trừ hao bề rộng cho padding của khung xem (p-4 = 16px mỗi bên + thanh cuộn). */
-export const VIEWER_PADDING_X = 36;
+const VIEWER_PADDING_X = 36;
 const VIEWER_MIN_WIDTH = 320;
 const VIEWER_FALLBACK_WIDTH = 760;
 

@@ -56,8 +56,8 @@ export const DEFAULT_TEXT_COLOR = "#111827";
 export const DEFAULT_COVER_COLOR = "#ffffff";
 /** Khoảng cách dòng (theo cỡ chữ chung) — dùng chung cho preview SVG và lúc vẽ PDF. */
 export const LINE_HEIGHT = 1.32;
-export const MIN_FONT_SIZE = 4;
-export const MAX_FONT_SIZE = 200;
+const MIN_FONT_SIZE = 4;
+const MAX_FONT_SIZE = 200;
 /** Các cỡ chữ gợi ý trong thanh công cụ định dạng vùng chọn. */
 export const RUN_SIZE_OPTIONS = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48];
 export const ADD_TEXT_DEFAULT = "Chữ mới";

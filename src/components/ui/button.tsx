@@ -8,16 +8,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800",
-        secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200",
         outline: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900",
         ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-        destructive: "bg-rose-600 text-white hover:bg-rose-700",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-lg px-6",
-        icon: "h-9 w-9",
         "icon-sm": "h-8 w-8 rounded-md",
       },
     },
@@ -40,5 +36,3 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ),
 );
 Button.displayName = "Button";
-
-export { buttonVariants };

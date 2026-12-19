@@ -70,4 +70,4 @@ Chi tiết kiến trúc, quyết định kỹ thuật & lộ trình: xem [`GOAL.
 
 Mã nguồn dự án phát hành theo giấy phép **MIT** — xem [`LICENSE`](LICENSE) (© 2026 ThinhNguyen).
 
-Thư viện & tài nguyên bên thứ ba giữ giấy phép riêng: `pdf-lib` / `@pdf-lib/fontkit` (MIT) · `pdfjs-dist` (Apache-2.0) · `@dnd-kit` (MIT) · `lucide-react` (ISC) · `image` / `rayon` / Tauri (MIT hoặc Apache-2.0) · `webp` / libwebp (MIT / BSD-3) · font Be Vietnam Pro, Arimo, Tinos, Cousine (SIL OFL 1.1, `src/assets/fonts/OFL*.txt`). Chi tiết đầy đủ: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Thư viện & tài nguyên bên thứ ba giữ giấy phép riêng của tác giả gốc (MIT, Apache-2.0, ISC, BSD, GPL-2.0 kèm ngoại lệ nhúng font, SIL OFL 1.1) — chi tiết kèm link git từng mục: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

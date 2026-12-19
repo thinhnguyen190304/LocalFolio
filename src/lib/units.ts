@@ -1,5 +1,5 @@
-export const MM_PER_INCH = 25.4;
-export const PT_PER_INCH = 72;
+const MM_PER_INCH = 25.4;
+const PT_PER_INCH = 72;
 
 /** Khổ A4 theo mm (gốc toạ độ trên-trái, trục y hướng xuống — giống SVG/CSS). */
 export const A4_MM = { w: 210, h: 297 } as const;

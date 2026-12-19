@@ -1,5 +1,5 @@
 /**
- * Mô hình chữ có định dạng cho ô "Chữ mới" (soạn thảo trực tiếp kiểu Word — không còn cú pháp **…**):
+ * Mô hình chữ có định dạng cho ô "Chữ mới" (soạn thảo trực tiếp kiểu Word):
  * mỗi dòng gồm nhiều run; mỗi run có đậm / nghiêng / cỡ chữ riêng (size = null → dùng cỡ chung của cả đoạn).
  */
 export type StyledRun = { text: string; bold: boolean; italic: boolean; size: number | null };
@@ -36,7 +36,7 @@ export function hasAnyText(lines: StyledLine[]): boolean {
 }
 
 /** Đổi kiểu cho toàn bộ run (dùng khi không bôi đen gì: B / I / cỡ chữ áp cho cả đoạn). */
-export function mapAllRuns(lines: StyledLine[], fn: (r: StyledRun) => StyledRun): StyledLine[] {
+function mapAllRuns(lines: StyledLine[], fn: (r: StyledRun) => StyledRun): StyledLine[] {
   return normalizeLines(lines.map((l) => ({ runs: l.runs.map(fn) })));
 }
 

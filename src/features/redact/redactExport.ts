@@ -11,7 +11,7 @@ export type Dpi = 150 | 200 | 250;
 
 export const REDACT_WARN_PAGES = 25;
 export const REDACT_WARN_BYTES = 50 * 1024 * 1024;
-export const REDACT_JPEG_QUALITY = 0.85;
+const REDACT_JPEG_QUALITY = 0.85;
 
 export const REDACT_DPI_OPTIONS: { value: Dpi; label: string; hint: string }[] = [
   { value: 150, label: "150 DPI", hint: "Nhẹ, nhanh" },

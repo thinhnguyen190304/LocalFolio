@@ -1,7 +1,7 @@
 import type { PDFDocument } from "pdf-lib";
 
 /** Tên app ghi vào metadata Creator/Producer của mọi PDF do app xuất ra. */
-export const APP_NAME = "LocalFolio";
+const APP_NAME = "LocalFolio";
 
 /**
  * Ghi metadata sạch cho PDF xuất ra: chỉ giữ tiêu đề + tên app,

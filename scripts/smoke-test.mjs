@@ -140,7 +140,7 @@ try {
     check("TN4: nhập 99999 px -> cảnh báo & kẹp dùng 30000 px", res.hint2.includes("Chỉ nhận từ 16") && res.hint2.includes("30000 px"), res.hint2.slice(0, 120));
     check("TN4: nhập 0 -> giữ nguyên kích thước gốc; nút Xóa quay lại preset 2560 px", res.hintZero.includes("Giữ nguyên kích thước gốc") && res.valAfterClear === "" && res.hintAfterClear.includes("tối đa 2560 px"), `hintZero=${res.hintZero.slice(0, 50)} afterClear=${res.hintAfterClear.slice(0, 60)}`);
     const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
-    writeFileSync(join(outDir, "tab-4-images.png"), Buffer.from(shot.data, "base64"));
+    writeFileSync(join(outDir, "tab-5-images-custom-edge.png"), Buffer.from(shot.data, "base64"));
   }
 } catch (e) {
   check("TN4: kiểm tra ô tự nhập cạnh dài tối đa", false, String(e));

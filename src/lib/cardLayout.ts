@@ -91,7 +91,7 @@ export const WATERMARK_DEFAULT: WatermarkSpec = {
   angleDeg: 35,
 };
 
-export const WATERMARK_MAX_WIDTH_MM = 270;
+const WATERMARK_MAX_WIDTH_MM = 270;
 
 /**
  * Tính vị trí baseline của watermark để tâm dòng chữ nằm đúng tại `center` (mặc định giữa trang A4).

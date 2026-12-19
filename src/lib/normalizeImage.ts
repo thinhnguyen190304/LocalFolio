@@ -2,7 +2,7 @@ import { baseName, extOf } from "./names";
 import { readFile } from "./ipc";
 import { toErrorInfo } from "./errors";
 
-export const MAX_IMAGE_EDGE = 2000;
+const MAX_IMAGE_EDGE = 2000;
 const JPEG_QUALITY = 0.9;
 const UNSUPPORTED_HINT_EXT = ["heic", "heif"];
 

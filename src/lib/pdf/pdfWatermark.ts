@@ -64,7 +64,7 @@ export function watermarkPlacementForPage(
 }
 
 /** Nhúng font watermark 1 lần (Be Vietnam Pro subset) để vẽ dùng chung cho nhiều trang. */
-export async function embedWatermarkFont(doc: PDFDocument): Promise<PDFFont> {
+async function embedWatermarkFont(doc: PDFDocument): Promise<PDFFont> {
   await ensureFonts();
   // Tự đăng ký fontkit để tài liệu nào (tạo mới hay load) cũng nhúng được font mà không cần chuẩn bị trước.
   doc.registerFontkit(fontkit);

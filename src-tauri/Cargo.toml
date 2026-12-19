@@ -2,7 +2,8 @@
 name = "giay-to-gon-nhe"
 version = "0.1.0"
 description = "Giay to gon nhe - bo cong cu xu ly giay to & file offline"
-authors = ["you"]
+authors = ["ThinhNguyen"]
+license = "MIT"
 edition = "2021"
 
 [lib]

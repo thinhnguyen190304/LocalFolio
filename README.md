@@ -2,6 +2,8 @@
 
 App desktop Windows **offline hoàn toàn** để xử lý giấy tờ & file hằng ngày — **Tauri v2 + React + TypeScript + Rust**. File không rời khỏi máy, không tài khoản, không cần internet.
 
+Giấy phép mã nguồn: **MIT** ([`LICENSE`](LICENSE)) · © 2026 ThinhNguyen.
+
 ## Tải về
 
 Bản phát hành mới nhất nằm ở mục **[Releases](../../releases/latest)**:
@@ -66,4 +68,6 @@ Chi tiết kiến trúc, quyết định kỹ thuật & lộ trình: xem [`GOAL.
 
 ## Giấy phép
 
-`pdf-lib` (MIT) · `@pdf-lib/fontkit` (MIT) · `pdfjs-dist` (Apache-2.0) · `@dnd-kit` (MIT) · `image` (MIT/Apache-2.0) · `rayon` (MIT/Apache-2.0) · `webp`/libwebp (MIT/BSD-3) · Tauri (MIT/Apache-2.0) · Be Vietnam Pro & Arimo/Tinos/Cousine (SIL OFL 1.1, xem `src/assets/fonts/OFL*.txt`).
+Mã nguồn dự án phát hành theo giấy phép **MIT** — xem [`LICENSE`](LICENSE) (© 2026 ThinhNguyen).
+
+Thư viện & tài nguyên bên thứ ba giữ giấy phép riêng: `pdf-lib` / `@pdf-lib/fontkit` (MIT) · `pdfjs-dist` (Apache-2.0) · `@dnd-kit` (MIT) · `lucide-react` (ISC) · `image` / `rayon` / Tauri (MIT hoặc Apache-2.0) · `webp` / libwebp (MIT / BSD-3) · font Be Vietnam Pro, Arimo, Tinos, Cousine (SIL OFL 1.1, `src/assets/fonts/OFL*.txt`). Chi tiết đầy đủ: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

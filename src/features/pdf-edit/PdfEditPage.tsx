@@ -16,12 +16,14 @@ import {
 import { PageHeader } from "../../components/PageHeader";
 import { OutputCard } from "../../components/OutputCard";
 import { PdfPreviewDialog } from "../../components/PdfPreviewDialog";
+import { WatermarkPanel } from "../../components/WatermarkPanel";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { ErrorBox } from "../../components/ui/error-box";
 import { Progress } from "../../components/ui/progress";
 import { useToast } from "../../components/ui/toast";
 import { useTauriDragDrop } from "../../lib/dragDrop";
+import { WATERMARK_DEFAULT, type WatermarkSpec } from "../../lib/cardLayout";
 import { EDITOR_FONTS, type EditorFontId } from "../../lib/editorFonts";
 import { pdfErrorInfo, toErrorInfo, type ErrorInfo } from "../../lib/errors";
 import { useElementWidth } from "../../lib/hooks/useElementWidth";
@@ -46,7 +48,6 @@ import {
   createAddEdit,
   createChunkEdit,
   measureLinesWidth,
-  scaleFontSizes,
   type Selection,
   type TextEdit,
 } from "./textEdit";
@@ -84,10 +85,10 @@ export function PdfEditPage({ active }: { active: boolean }) {
   const [selection, setSelection] = useState<Selection>(null);
   const [fontSize, setFontSize] = useState(12);
   const [fontFamily, setFontFamily] = useState<EditorFontId>("bevietnam");
-  // Mặc định TẮT: chữ mới giữ đúng cỡ chữ của dòng gốc; chỉ tự thu khi người dùng tự tick ô "Tự thu cỡ chữ"
-  const [autoFit, setAutoFit] = useState(false);
   const [color, setColor] = useState(DEFAULT_TEXT_COLOR);
   const [coverColor, setCoverColor] = useState(DEFAULT_COVER_COLOR);
+  // Watermark chữ mờ đóng lên mọi trang khi xuất PDF đã sửa (mặc định TẮT)
+  const [watermark, setWatermark] = useState<WatermarkSpec>({ ...WATERMARK_DEFAULT });
 
   const [rendering, setRendering] = useState(false);
   const [viewSize, setViewSize] = useState<{ w: number; h: number } | null>(null);
@@ -236,8 +237,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
     setColor(edit.text?.color ?? DEFAULT_TEXT_COLOR);
     setCoverColor(edit.cover?.color ?? DEFAULT_COVER_COLOR);
     editor.loadLines(edit.text?.lines ?? [{ runs: [] }]);
-    // Đang sửa một thay đổi đã tạo: cỡ chữ hiện tại là do người dùng quyết định, không tự thu lại
-    setAutoFit(false);
   };
 
   const selectChunk = (chunk: TextChunk) => {
@@ -258,8 +257,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
           runs: [makeRun(chunk.str, { bold: chunk.font?.bold ?? false, italic: chunk.font?.italic ?? false, size: null })],
         },
       ]);
-      // Mặc định cỡ chữ = đúng cỡ chữ văn bản gốc; không tự thu (ô tự thu mặc định tắt)
-      setAutoFit(false);
     }
   };
 
@@ -299,17 +296,14 @@ export function PdfEditPage({ active }: { active: boolean }) {
 
   const applyEdit = async () => {
     if (!selection || busy) return;
-    let size = clampFontSize(fontSize);
+    const size = clampFontSize(fontSize);
     const editFont: EditorFontId = fontFamily;
-    let lines = editor.readLines();
+    const lines = editor.readLines();
     // Đồng bộ state với nội dung người dùng vừa gõ (để lần đổi lựa chọn sau không đổ lại nội dung cũ)
     editor.loadLines(lines);
     const hasText = hasAnyText(lines);
-    const curEdit = selection.type === "edit" ? edits.find((e) => e.id === selection.editId) : null;
-    const fitWidth =
-      selection.type === "chunk" ? selection.chunk.width : curEdit?.kind !== "add" ? (curEdit?.originalWidth ?? 0) : 0;
 
-    // Đo bề rộng thực của chữ mới (cộng dồn từng run đậm/nghiêng/cỡ riêng)
+    // Đo bề rộng thực của chữ mới (cộng dồn từng run đậm/nghiêng/cỡ riêng) để khung chọn bao trọn chữ
     let textW = 0;
     if (hasText) {
       try {
@@ -317,27 +311,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
       } catch {
         textW = 0;
       }
-    }
-
-    // Tự thu cỡ chữ (chỉ khi người dùng tự tick): thu cả cỡ chung lẫn cỡ riêng của từng run cho vừa bề rộng dòng cũ
-    if (autoFit && hasText && fitWidth > 0 && textW > fitWidth + 0.5) {
-      const requested = size;
-      const fitted = scaleFontSizes(lines, size, fitWidth / textW);
-      lines = fitted.lines;
-      size = fitted.size;
-      setFontSize(fitted.size);
-      setAutoFit(false);
-      editor.loadLines(lines);
-      try {
-        textW = await measureLinesWidth(lines, size, editFont);
-      } catch {
-        // giữ textW cũ
-      }
-      toast({
-        variant: "info",
-        title: "Đã tự thu cỡ chữ",
-        description: `Từ ${requested} pt → ${fitted.size} pt cho vừa bề rộng dòng cũ. Giờ bạn có thể chỉnh cỡ chữ tùy ý rồi bấm Cập nhật.`,
-      });
     }
 
     if (selection.type === "chunk") {
@@ -378,7 +351,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
     setFontFamily("bevietnam");
     setColor(DEFAULT_TEXT_COLOR);
     setCoverColor(DEFAULT_COVER_COLOR);
-    setAutoFit(false);
     editor.loadLines(edit.text!.lines);
   };
 
@@ -407,6 +379,7 @@ export function PdfEditPage({ active }: { active: boolean }) {
             sourceBytes,
             edits,
             title: stemOf(fileName),
+            watermark,
             onProgress: report,
           });
           return { bytes, meta: `${edits.length} thay đổi trên ${editedPages} trang · ${formatBytes(bytes.length)}` };
@@ -754,8 +727,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
                           setFontSize(e.target.value === "" ? NaN : Number(e.target.value));
                           // Cỡ chữ chung áp cho cả đoạn: bỏ các cỡ riêng đã đặt để mọi chữ cùng đổi theo
                           editor.loadLines(setAllSize(editor.readLines(), null));
-                          // Người dùng tự nhập cỡ chữ -> tôn trọng đúng cỡ đó, không tự thu nữa
-                          setAutoFit(false);
                         }}
                         className="h-9 w-28 rounded-lg border border-slate-200 bg-white px-2.5 text-sm tabular-nums text-slate-800 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 disabled:opacity-60"
                       />
@@ -798,23 +769,6 @@ export function PdfEditPage({ active }: { active: boolean }) {
                       )}
                     </div>
 
-                    {(selection.type === "chunk" || (selectedEdit && selectedEdit.kind !== "add")) && (
-                      <label className="flex cursor-pointer items-start gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-600 ring-1 ring-slate-200">
-                        <input
-                          id="edit-autofit"
-                          type="checkbox"
-                          checked={autoFit}
-                          disabled={busy !== null}
-                          onChange={(e) => setAutoFit(e.target.checked)}
-                          className="mt-0.5 accent-brand-600"
-                        />
-                        <span>
-                          <span className="font-medium text-slate-700">Tự thu cỡ chữ cho vừa bề rộng dòng cũ (mặc định tắt)</span> — bình thường
-                          chữ mới giữ đúng cỡ chữ của dòng gốc. Tick ô này nếu muốn chữ dài hơn tự nhỏ lại cho vừa chỗ cũ.
-                        </span>
-                      </label>
-                    )}
-
                     <div className="flex flex-wrap gap-2 pt-0.5">
                       <Button size="sm" onClick={() => void applyEdit()} disabled={busy !== null}>
                         <Check className="h-3.5 w-3.5" /> {selection.type === "chunk" ? "Áp dụng" : "Cập nhật"}
@@ -842,6 +796,13 @@ export function PdfEditPage({ active }: { active: boolean }) {
                 )}
               </CardContent>
             </Card>
+
+            <WatermarkPanel
+              value={watermark}
+              onChange={setWatermark}
+              idPrefix="wm-edit"
+              description="Đóng chéo giữa từng trang khi xuất PDF đã sửa, dùng font tiếng Việt nhúng sẵn. Mặc định tắt."
+            />
 
             <Card>
               <CardContent className="space-y-3 pt-5">

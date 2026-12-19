@@ -10,7 +10,6 @@ import {
   createAddEdit,
   createChunkEdit,
   estimateLinesWidth,
-  scaleFontSizes,
   type NewTextInput,
 } from "./textEdit";
 
@@ -51,7 +50,6 @@ describe("createChunkEdit (Factory)", () => {
     expect(e.kind).toBe("replace");
     expect(e.itemKey).toBe(chunk.key);
     expect(e.originalText).toBe(chunk.str);
-    expect(e.originalWidth).toBe(chunk.width);
     expect(e.anchorX).toBe(56);
     expect(e.anchorY).toBe(660);
     expect(e.cover?.color).toBe(DEFAULT_COVER_COLOR);
@@ -123,25 +121,6 @@ describe("applyTextToEdit", () => {
     expect(next2.kind).toBe("add");
     expect(next2.textW).toBe(42);
     expect(next2.cover).toBeUndefined();
-  });
-});
-
-describe("scaleFontSizes (tự thu cỡ chữ)", () => {
-  it("thu cả cỡ chung lẫn cỡ riêng của từng run theo cùng tỷ lệ, tối thiểu 4pt", () => {
-    const lines: StyledLine[] = [
-      { runs: [makeRun("chào", { size: 24 }), makeRun(" bạn", { bold: true })] },
-    ];
-    const out = scaleFontSizes(lines, 12, 0.5);
-    expect(out.size).toBe(6);
-    expect(out.lines[0].runs[0].size).toBe(12);
-    expect(out.lines[0].runs[1].size).toBeNull();
-    expect(out.lines[0].runs[1].bold).toBe(true);
-  });
-
-  it("không bao giờ thu nhỏ dưới 4pt", () => {
-    const out = scaleFontSizes([{ runs: [makeRun("x", { size: 10 })] }], 12, 0.01);
-    expect(out.size).toBe(4);
-    expect(out.lines[0].runs[0].size).toBe(4);
   });
 });
 

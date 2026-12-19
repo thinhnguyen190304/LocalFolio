@@ -40,6 +40,8 @@ describe("buildCardPdf", () => {
   });
 
   it("không lỗi khi tắt watermark hoặc watermark rỗng", async () => {
+    // watermark mặc định TẮT ở mọi nơi — bật lên mới vẽ
+    expect(WATERMARK_DEFAULT.enabled).toBe(false);
     const a = await buildCardPdf({
       front: { bytes: tinyJpeg(), width: 1, height: 1 },
       back: { bytes: tinyJpeg(), width: 1, height: 1 },
@@ -50,7 +52,7 @@ describe("buildCardPdf", () => {
       front: { bytes: tinyJpeg(), width: 1, height: 1 },
       back: { bytes: tinyJpeg(), width: 1, height: 1 },
       preset: "large",
-      watermark: { ...WATERMARK_DEFAULT, text: "   " },
+      watermark: { ...WATERMARK_DEFAULT, enabled: true, text: "   " },
     });
     expect((await PDFDocument.load(a)).getPageCount()).toBe(1);
     expect((await PDFDocument.load(b)).getPageCount()).toBe(1);
@@ -63,7 +65,7 @@ describe("buildCardPdf", () => {
       preset: "stacked" as const,
     };
     const without = await buildCardPdf({ ...base, watermark: { ...WATERMARK_DEFAULT, enabled: false } });
-    const withWm = await buildCardPdf({ ...base, watermark: WATERMARK_DEFAULT });
+    const withWm = await buildCardPdf({ ...base, watermark: { ...WATERMARK_DEFAULT, enabled: true } });
     expect(withWm.byteLength).toBeGreaterThan(without.byteLength);
   });
 });

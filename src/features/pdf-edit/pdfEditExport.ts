@@ -8,18 +8,21 @@ import {
 } from "../../lib/editorFonts";
 import { hexToPdfRgb } from "../../lib/pdf/pdfColor";
 import { applyPdfMetadata } from "../../lib/pdf/pdfMeta";
+import { drawWatermarkOnAllPages } from "../../lib/pdf/pdfWatermark";
 import { hasAnyText } from "../../lib/richText";
+import type { WatermarkSpec } from "../../lib/cardLayout";
 import { LINE_HEIGHT, type TextEdit } from "./textEdit";
 
 /**
  * Áp toàn bộ thay đổi chữ lên file PDF gốc bằng pdf-lib: vẽ ô che rồi vẽ từng dòng / từng run
  * bằng đúng font thường / đậm / nghiêng / đậm-nghiêng + cỡ riêng. Chỉ nhúng những font thực sự dùng
- * (mỗi font + kiểu chữ nhúng 1 lần, subset cho nhẹ file).
+ * (mỗi font + kiểu chữ nhúng 1 lần, subset cho nhẹ file). Nếu bật `watermark` thì đóng chữ mờ chéo lên mọi trang.
  */
 export async function buildEditedPdf(opts: {
   sourceBytes: Uint8Array;
   edits: TextEdit[];
   title: string;
+  watermark?: WatermarkSpec;
   onProgress?: (done: number, total: number) => void;
 }): Promise<Uint8Array> {
   const out = await PDFDocument.load(opts.sourceBytes);
@@ -72,6 +75,9 @@ export async function buildEditedPdf(opts: {
     opts.onProgress?.(done, opts.edits.length);
   }
 
+  if (opts.watermark) {
+    await drawWatermarkOnAllPages(out, opts.watermark);
+  }
   applyPdfMetadata(out, opts.title);
   return out.save({ useObjectStreams: true });
 }

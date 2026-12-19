@@ -40,8 +40,6 @@ export type TextEdit = {
   kind: TextEditKind;
   itemKey?: string;
   originalText?: string;
-  /** Bề rộng (pt) của đoạn chữ gốc — dùng để tự thu cỡ chữ mới cho vừa. */
-  originalWidth?: number;
   anchorX: number;
   anchorY: number;
   cover?: CoverRect;
@@ -107,7 +105,6 @@ export function createChunkEdit(params: {
     pageIndex,
     itemKey: chunk.key,
     originalText: chunk.str,
-    originalWidth: chunk.width,
     anchorX: chunk.x,
     anchorY: chunk.baselineY,
     cover: coverFromChunk(chunk, coverColor),
@@ -166,28 +163,10 @@ export function applyTextToEdit(edit: TextEdit, input: NewTextInput & { coverCol
   return { ...edit, kind: "replace", cover, text, textW: input.textW };
 }
 
-/* ------------------------------- Đo & thu cỡ chữ ------------------------------- */
+/* --------------------------------- Đo chữ --------------------------------- */
 
 export function clampFontSize(size: number): number {
   return clamp(Number.isFinite(size) ? size : 12, MIN_FONT_SIZE, MAX_FONT_SIZE);
-}
-
-/**
- * Tự thu cỡ chữ theo tỷ lệ `ratio` (bề rộng dòng cũ / bề rộng chữ mới):
- * cỡ chung nhân theo tỷ lệ (tối thiểu 4pt), cỡ riêng của từng run cũng thu theo cùng tỷ lệ.
- */
-export function scaleFontSizes(
-  lines: StyledLine[],
-  baseSize: number,
-  ratio: number,
-): { size: number; lines: StyledLine[] } {
-  const scaleOne = (v: number) => Math.max(MIN_FONT_SIZE, Math.round(v * ratio * 10) / 10);
-  return {
-    size: scaleOne(baseSize),
-    lines: lines.map((l) => ({
-      runs: l.runs.map((r) => ({ ...r, size: r.size != null ? scaleOne(r.size) : null })),
-    })),
-  };
 }
 
 /** Bề rộng (pt) dòng rộng nhất của chữ mới, đo bằng đúng font pdf-lib sẽ dùng khi vẽ. */

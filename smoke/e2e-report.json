@@ -36,6 +36,21 @@
       "detail": "{\"w\":900,\"h\":560,\"n\":2}"
     },
     {
+      "name": "TN1: watermark mặc định TẮT (preview không có chữ mờ)",
+      "ok": true,
+      "detail": "{\"checked\":false,\"texts\":0}"
+    },
+    {
+      "name": "TN1: bật watermark -> preview hiện chữ mờ tiếng Việt",
+      "ok": true,
+      "detail": "Chỉ dùng để nộp hồ sơ – không sử dụng cho mục đí"
+    },
+    {
+      "name": "TN2: có bật/tắt watermark khi xuất/tách PDF, mặc định TẮT",
+      "ok": true,
+      "detail": "present=true checked=false"
+    },
+    {
       "name": "TN2: pdf.js nạp 2 file, render thumbnail (5 canvas)",
       "ok": true,
       "detail": "canvas=5"
@@ -91,6 +106,11 @@
       "detail": "chunks=11"
     },
     {
+      "name": "Sửa chữ: có bật/tắt watermark khi xuất PDF, mặc định TẮT",
+      "ok": true,
+      "detail": "{\"present\":true,\"checked\":false}"
+    },
+    {
       "name": "Sửa chữ: rê chuột lên dòng 'Số CCCD' -> sáng khung gợi ý đúng dòng",
       "ok": true,
       "detail": "cao=13px"
@@ -111,17 +131,17 @@
       "detail": "top=349"
     },
     {
+      "name": "Sửa chữ: đã bỏ ô 'Tự thu cỡ chữ' khỏi biểu mẫu",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Sửa chữ: áp dụng thay thế -> overlay hiện chữ mới + badge '1 thay đổi'",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Sửa chữ: mặc định tắt 'Tự thu cỡ chữ' sau khi áp dụng",
-      "ok": true,
-      "detail": "autoFit=false"
-    },
-    {
-      "name": "Sửa chữ: chữ mới dài hơn nhưng mặc định vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ)",
+      "name": "Sửa chữ: chữ mới dài hơn vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ)",
       "ok": true,
       "detail": "size=11 overlayFontPx=9.6"
     },
@@ -129,11 +149,6 @@
       "name": "Sửa chữ: khung chọn bao trọn cả chữ mới tràn ra ngoài ô che cũ",
       "ok": true,
       "detail": "{\"fw\":178,\"bw\":173.2,\"cw\":123.2,\"contains\":true}"
-    },
-    {
-      "name": "Sửa chữ: tick 'Tự thu cỡ chữ' -> tự thu 11pt → nhỏ hơn cho vừa dòng cũ, rồi tự tắt ô",
-      "ok": true,
-      "detail": "size=7.7 overlayFontPx=6.7 autoFit=false"
     },
     {
       "name": "Sửa chữ: chỉnh cỡ chữ tay (12pt) rồi Cập nhật -> giữ đúng 12pt (không bị thu về 4pt)",
@@ -208,7 +223,7 @@
     {
       "name": "Sửa chữ (kiểu Word): dòng gốc in đậm -> không bôi đen gì + bấm B: CẢ ĐOẠN thành nét thường (400), giữ cỡ 14pt",
       "ok": true,
-      "detail": "editor=[\"400\"] overlay=[\"400\"] size=14 autoFit=false"
+      "detail": "editor=[\"400\"] overlay=[\"400\"] size=14"
     },
     {
       "name": "Sửa chữ: cả đoạn đậm + chữ dài thêm -> TOÀN BỘ in đậm đồng nhất (không sót phần nhạt)",

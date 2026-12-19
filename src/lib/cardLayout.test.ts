@@ -100,4 +100,8 @@ describe("computeWatermarkLayout", () => {
     const wm = computeWatermarkLayout({ ...WATERMARK_DEFAULT, text: "   Chỉ dùng để nộp hồ sơ   " });
     expect(wm.text).toBe("Chỉ dùng để nộp hồ sơ");
   });
+
+  it("watermark mặc định TẮT (phải tự bật mới vẽ)", () => {
+    expect(WATERMARK_DEFAULT.enabled).toBe(false);
+  });
 });

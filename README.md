@@ -19,9 +19,9 @@ Yêu cầu: Windows 10/11 64-bit + **WebView2 Runtime** (Windows 11 có sẵn; b
 
 | Tab | Làm được gì |
 |---|---|
-| **Ghép 2 mặt A4** | Ảnh CCCD/BHYT/bằng lái → PDF A4 đúng kích thước thật (3 preset), watermark chữ mờ tiếng Việt, xem trước SVG khớp bản in. |
-| **Chỉnh trang PDF** | Ghép nhiều PDF, kéo-thả đổi thứ tự trang, xoay, xóa, tách theo khoảng (`1-3, 5`). Chặn PDF khóa / mã hóa. |
-| **Sửa chữ PDF** | Bấm đoạn chữ để thay / xóa (che nền + viết đè) hoặc “Thêm chữ”. Ô soạn kiểu Word: bôi đen → **B / I / cỡ chữ** cho từng phần; tự nhận phông gốc (Arial / Times / Courier / Be Vietnam Pro), gộp dòng bị tách mảnh, giữ đúng cỡ gốc (chỉ tự thu khi tick). |
+| **Ghép 2 mặt A4** | Ảnh CCCD/BHYT/bằng lái → PDF A4 đúng kích thước thật (3 preset), watermark chữ mờ tiếng Việt (mặc định tắt, tự bật khi cần), xem trước SVG khớp bản in. |
+| **Chỉnh trang PDF** | Ghép nhiều PDF, kéo-thả đổi thứ tự trang, xoay, xóa, tách theo khoảng (`1-3, 5`), watermark chữ mờ khi xuất/tách (mặc định tắt). Chặn PDF khóa / mã hóa. |
+| **Sửa chữ PDF** | Bấm đoạn chữ để thay / xóa (che nền + viết đè) hoặc “Thêm chữ”. Ô soạn kiểu Word: bôi đen → **B / I / cỡ chữ** cho từng phần; tự nhận phông gốc (Arial / Times / Courier / Be Vietnam Pro), gộp dòng bị tách mảnh, giữ đúng cỡ chữ gốc; watermark chữ mờ khi xuất PDF (mặc định tắt). |
 | **Che thông tin** | Vẽ khung đen rồi xuất PDF mới chỉ gồm ảnh raster (metadata rỗng) — chữ dưới khung bị xóa hẳn, không copy được. DPI 150/200/250, progress + Hủy. |
 | **Nén & đổi ảnh** | Thả file / thư mục ảnh, Rust + Rayon xử lý song song: JPG / PNG / WebP, quality, cạnh dài tối đa (preset hoặc tự nhập 16–30000 px), bảng chi tiết trước→sau từng ảnh, Hủy giữa chừng. |
 
@@ -34,13 +34,13 @@ Yêu cầu dev: Node.js LTS, Rust, VS C++ Build Tools (hoặc toolchain GNU + `s
 ```powershell
 npm install
 npm run tauri dev     # chạy dev
-npm test              # 91 unit test frontend (vitest)
+npm test              # 98 unit test frontend (vitest)
 npm run build         # tsc --noEmit + vite build
 npm run tauri build   # ra src-tauri/target/release/LocalFolio.exe + bộ cài NSIS LocalFolio_0.1.0_x64-setup.exe
 cargo test --lib      # 15 test Rust (chạy trong src-tauri)
 ```
 
-Kiểm thử app đã build qua CDP WebView2: `scripts/smoke-test.mjs` (16 kiểm tra) và `scripts/e2e-test.mjs` (44 kiểm tra) — chi tiết trong `smoke/NOTE.md`. Fixtures tạo lại bằng các script trong `scripts/`.
+Kiểm thử app đã build qua CDP WebView2: `scripts/smoke-test.mjs` (16 kiểm tra) và `scripts/e2e-test.mjs` (47 kiểm tra) — chi tiết trong `smoke/NOTE.md`. Fixtures tạo lại bằng các script trong `scripts/`.
 
 ## Cấu trúc & kiến trúc
 
@@ -49,9 +49,9 @@ src/
   features/<tính năng>/   # domain thuần (textEdit, pdfPagesModel, redactExport, imageOptions)
                           # + container (XxxPage.tsx) + presentational (CardPreview, EditOverlay…)
   lib/pdf/                # Facade: pdfFile (mở + kiểm tra file gốc), pdfExport (Template Method + Strategy),
-                          # pdfViewer, pdfMeta, pdfColor
+                          # pdfViewer, pdfMeta, pdfColor, pdfWatermark (watermark chữ mờ cho mọi trang PDF)
   lib/                    # units, cardLayout, cardPdf, fonts, pdfjs, ipc, textChunks, editorFonts, richText…
-  components/             # UI dùng chung: PageHeader, OutputCard, PdfPreviewDialog, ui/*
+  components/             # UI dùng chung: PageHeader, OutputCard, PdfPreviewDialog, WatermarkPanel, ui/*
   assets/fonts/           # 4 phông × 4 kiểu (16 TTF OFL)
 src-tauri/src/            # Rust: commands/files.rs, commands/images/{mod,scan,pipeline,tests}.rs, jobs.rs
 ```

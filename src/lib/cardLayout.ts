@@ -83,7 +83,8 @@ export function fitImageInside(imgW: number, imgH: number, box: Placement): Plac
 }
 
 export const WATERMARK_DEFAULT: WatermarkSpec = {
-  enabled: true,
+  /** Mặc định TẮT ở mọi nơi (Ghép A4, Chỉnh trang PDF, Sửa chữ PDF) — người dùng tự bật khi cần. */
+  enabled: false,
   text: "Chỉ dùng để nộp hồ sơ – không sử dụng cho mục đích khác",
   fontSizeMm: 7,
   opacity: 0.14,
@@ -94,21 +95,23 @@ export const WATERMARK_MAX_WIDTH_MM = 270;
 
 /**
  * Tính vị trí baseline của watermark để tâm dòng chữ nằm đúng tại `center` (mặc định giữa trang A4).
- * Nếu chữ quá dài, tự thu nhỏ cỡ chữ để không tràn quá WATERMARK_MAX_WIDTH_MM.
+ * Nếu chữ quá dài, tự thu nhỏ cỡ chữ để không tràn quá `maxWidthMm` (mặc định WATERMARK_MAX_WIDTH_MM).
  */
 export function computeWatermarkLayout(
   spec: WatermarkSpec,
   center?: { x: number; y: number },
   page: { w: number; h: number } = A4_MM,
+  maxWidthMm: number = WATERMARK_MAX_WIDTH_MM,
 ): WatermarkLayout {
   const text = spec.text.trim();
   const cx = center?.x ?? page.w / 2;
   const cy = center?.y ?? page.h / 2;
+  const maxW = Math.max(10, maxWidthMm);
 
   let fontSizeMm = Math.min(40, Math.max(2, spec.fontSizeMm));
   let width = measureTextMm(text, fontSizeMm);
-  if (width > WATERMARK_MAX_WIDTH_MM && width > 0) {
-    fontSizeMm = (fontSizeMm * WATERMARK_MAX_WIDTH_MM) / width;
+  if (width > maxW && width > 0) {
+    fontSizeMm = (fontSizeMm * maxW) / width;
     width = measureTextMm(text, fontSizeMm);
   }
 

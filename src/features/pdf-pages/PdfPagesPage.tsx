@@ -7,12 +7,14 @@ import { FilePlus2, Files, Loader2, Scissors, X } from "lucide-react";
 import { PageHeader } from "../../components/PageHeader";
 import { OutputCard } from "../../components/OutputCard";
 import { PdfPreviewDialog } from "../../components/PdfPreviewDialog";
+import { WatermarkPanel } from "../../components/WatermarkPanel";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { ErrorBox } from "../../components/ui/error-box";
 import { Progress } from "../../components/ui/progress";
 import { useToast } from "../../components/ui/toast";
 import { useTauriDragDrop } from "../../lib/dragDrop";
+import { WATERMARK_DEFAULT, type WatermarkSpec } from "../../lib/cardLayout";
 import { toErrorInfo, type ErrorInfo } from "../../lib/errors";
 import { pickFiles, writeFile } from "../../lib/ipc";
 import { baseName, dirOf, extOf, joinPath, stemOf } from "../../lib/names";
@@ -20,6 +22,7 @@ import { parsePageRanges, rangeLabel } from "../../lib/pageRange";
 import { exportPdf, type ExportResult } from "../../lib/pdf/pdfExport";
 import { openLocalPdf, readVerifiedSource } from "../../lib/pdf/pdfFile";
 import { applyPdfMetadata } from "../../lib/pdf/pdfMeta";
+import { drawWatermarkOnAllPages } from "../../lib/pdf/pdfWatermark";
 import { destroyPdfDoc } from "../../lib/pdfjs";
 import { cn, formatBytes } from "../../lib/utils";
 import { SortablePageCard } from "./SortablePageCard";
@@ -52,6 +55,8 @@ export function PdfPagesPage({ active }: { active: boolean }) {
   const [splitInput, setSplitInput] = useState("");
   const [splitError, setSplitError] = useState<string | null>(null);
   const [splitResult, setSplitResult] = useState<{ dir: string; files: string[] } | null>(null);
+  // Watermark chữ mờ đóng lên các trang khi xuất / tách (mặc định TẮT)
+  const [watermark, setWatermark] = useState<WatermarkSpec>({ ...WATERMARK_DEFAULT });
 
   const docsRef = useRef(new Map<string, PDFDocumentProxy>());
   const idCounter = useRef(0);
@@ -206,6 +211,7 @@ export function PdfPagesPage({ active }: { active: boolean }) {
             await appendPage(out, fresh, current[i], i);
             report(i + 1, current.length);
           }
+          await drawWatermarkOnAllPages(out, watermark);
           applyPdfMetadata(out, stemOf(firstSource.path));
           const bytes = await out.save({ useObjectStreams: true });
           return { bytes, meta: `${current.length} trang · ${formatBytes(bytes.length)}` };
@@ -249,6 +255,7 @@ export function PdfPagesPage({ active }: { active: boolean }) {
           done += 1;
           setBusy({ label: "Đang tách PDF…", done, total: current.length });
         }
+        await drawWatermarkOnAllPages(out, watermark);
         applyPdfMetadata(out, `${baseStem} – trang ${rangeLabel(range)}`);
         const bytes = await out.save({ useObjectStreams: true });
         const written = await writeFile(joinPath(outDir, `${baseStem}_trang-${rangeLabel(range)}.pdf`), bytes);
@@ -370,6 +377,17 @@ export function PdfPagesPage({ active }: { active: boolean }) {
             Mẹo: giữ chuột vào ảnh trang và kéo để đổi thứ tự (kéo được xuyên giữa các file). Nút ↺ ↻ để xoay, thùng rác để xóa trang.
           </p>
         </>
+      )}
+
+      {pages.length > 0 && (
+        <div className="mt-6">
+          <WatermarkPanel
+            value={watermark}
+            onChange={setWatermark}
+            idPrefix="wm-pages"
+            description="Đóng chéo giữa từng trang khi xuất / tách PDF, dùng font tiếng Việt nhúng sẵn. Mặc định tắt."
+          />
+        </div>
       )}
 
       {pages.length > 0 && (

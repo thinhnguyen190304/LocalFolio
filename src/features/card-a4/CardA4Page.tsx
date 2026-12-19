@@ -1,21 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  FileDown,
-  IdCard,
-  ImagePlus,
-  Loader2,
-  RotateCcw,
-  ShieldCheck,
-  Trash2,
-  Upload,
-} from "lucide-react";
+import { FileDown, IdCard, ImagePlus, Loader2, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { PageHeader } from "../../components/PageHeader";
 import { OutputCard } from "../../components/OutputCard";
 import { PdfPreviewDialog } from "../../components/PdfPreviewDialog";
+import { WatermarkPanel } from "../../components/WatermarkPanel";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { ErrorBox } from "../../components/ui/error-box";
-import { Slider } from "../../components/ui/slider";
 import { useToast } from "../../components/ui/toast";
 import {
   CARD_PRESETS,
@@ -135,10 +126,6 @@ export function CardA4Page({ active }: { active: boolean }) {
     if (!watermark.enabled || !watermark.text.trim()) return null;
     return computeWatermarkLayout(watermark);
   }, [watermark]);
-
-  const updateWm = <K extends keyof WatermarkSpec>(key: K, value: WatermarkSpec[K]) => {
-    setWatermark((prev) => ({ ...prev, [key]: value }));
-  };
 
   const handleExport = async () => {
     if (!front || !back) return;
@@ -289,88 +276,7 @@ export function CardA4Page({ active }: { active: boolean }) {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex-row items-start justify-between">
-              <div>
-                <CardTitle>Watermark chữ mờ</CardTitle>
-                <CardDescription>Đóng chéo giữa trang, dùng font tiếng Việt nhúng sẵn.</CardDescription>
-              </div>
-              <label className="relative mt-0.5 inline-flex cursor-pointer items-center">
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={watermark.enabled}
-                  onChange={(e) => updateWm("enabled", e.target.checked)}
-                />
-                <span className="h-5 w-9 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand-600" />
-                <span className="absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4" />
-              </label>
-            </CardHeader>
-            <CardContent className={cn("space-y-4 pt-3", !watermark.enabled && "pointer-events-none opacity-45")}>
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-500" htmlFor="wm-text">
-                  Nội dung
-                </label>
-                <textarea
-                  id="wm-text"
-                  rows={2}
-                  maxLength={180}
-                  value={watermark.text}
-                  onChange={(e) => updateWm("text", e.target.value)}
-                  placeholder="Ví dụ: Chỉ dùng để nộp hồ sơ…"
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm leading-relaxed text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
-                />
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {[
-                    "Chỉ dùng để nộp hồ sơ – không sử dụng cho mục đích khác",
-                    "Bản sao chỉ dùng để đối chiếu hồ sơ",
-                    "Sao y chỉ dùng cho mục đích xác minh",
-                  ].map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => updateWm("text", t)}
-                      className="cursor-pointer rounded-full border border-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-                    >
-                      {t.length > 34 ? `${t.slice(0, 34)}…` : t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-500">Cỡ chữ</span>
-                    <span className="tabular-nums text-slate-600">{watermark.fontSizeMm.toFixed(1)} mm</span>
-                  </div>
-                  <Slider min={4} max={14} step={0.5} value={watermark.fontSizeMm} onChange={(e) => updateWm("fontSizeMm", Number(e.target.value))} />
-                </div>
-                <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-500">Độ đậm</span>
-                    <span className="tabular-nums text-slate-600">{Math.round(watermark.opacity * 100)}%</span>
-                  </div>
-                  <Slider min={0.05} max={0.4} step={0.01} value={watermark.opacity} onChange={(e) => updateWm("opacity", Number(e.target.value))} />
-                </div>
-                <div>
-                  <div className="mb-1 flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-500">Góc nghiêng</span>
-                    <span className="tabular-nums text-slate-600">{watermark.angleDeg}°</span>
-                  </div>
-                  <Slider min={0} max={60} step={5} value={watermark.angleDeg} onChange={(e) => updateWm("angleDeg", Number(e.target.value))} />
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setWatermark(WATERMARK_DEFAULT)}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-brand-700"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Đặt lại mặc định
-              </button>
-            </CardContent>
-          </Card>
+          <WatermarkPanel value={watermark} onChange={setWatermark} />
 
           <Card>
             <CardContent className="space-y-3 pt-5">

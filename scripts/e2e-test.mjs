@@ -168,6 +168,19 @@ try {
   })()`);
   check("TN1: ảnh EXIF Orientation=6 được xoay đúng chiều khi chuẩn hóa (900×560)", dims.w === 900 && dims.h === 560, JSON.stringify(dims));
   await cdp.shot("e2e-1b-exif.png");
+
+  // Watermark mặc định TẮT; bật lên thì preview hiện chữ mờ tiếng Việt
+  const wm1 = await cdp.eval(`(() => { const root = document.querySelector('main > div:not(.hidden)'); const cb = root.querySelector('[data-watermark-panel="wm"] [data-wm-enabled]'); return { checked: cb ? cb.checked : null, texts: root.querySelectorAll('svg[aria-label="Xem trước trang A4"] text').length }; })()`);
+  check("TN1: watermark mặc định TẮT (preview không có chữ mờ)", wm1.checked === false && wm1.texts === 0, JSON.stringify(wm1));
+  await cdp.eval(`document.querySelector('main > div:not(.hidden) [data-watermark-panel="wm"] [data-wm-enabled]')?.click()`);
+  await sleep(300);
+  const wmOn = await cdp.eval(`(() => { const root = document.querySelector('main > div:not(.hidden)'); const t = root.querySelector('svg[aria-label="Xem trước trang A4"] text'); return { checked: root.querySelector('[data-watermark-panel="wm"] [data-wm-enabled]')?.checked ?? null, text: t ? t.textContent : '' }; })()`);
+  check(
+    "TN1: bật watermark -> preview hiện chữ mờ tiếng Việt",
+    wmOn.checked === true && wmOn.text.includes("Chỉ dùng để nộp hồ sơ"),
+    wmOn.text.slice(0, 48),
+  );
+  await cdp.shot("e2e-1c-watermark.png");
 } catch (e) {
   check("TN1: luồng ghép A4 E2E", false, String(e));
 }
@@ -177,6 +190,12 @@ try {
   await clickTab(1);
   await emitDrop([`${FIX}/01-hop-dong-3-trang.pdf`, `${FIX}/02-xoay-90.pdf`]);
   await cdp.waitFor(`document.body.innerText.includes('Xuất PDF (5 trang)')`, 15000, "nạp 2 PDF = 5 trang");
+  const wm2 = await cdp.eval(`(() => { const root = document.querySelector('main > div:not(.hidden)'); const cb = root.querySelector('[data-watermark-panel="wm-pages"] [data-wm-enabled]'); return { present: !!cb, checked: cb ? cb.checked : null, text: root.querySelector('#wm-pages-text')?.value ?? '' }; })()`);
+  check(
+    "TN2: có bật/tắt watermark khi xuất/tách PDF, mặc định TẮT",
+    wm2.present && wm2.checked === false && wm2.text.includes("Chỉ dùng để nộp hồ sơ"),
+    `present=${wm2.present} checked=${wm2.checked}`,
+  );
   await sleep(1800); // chờ thumbnail render
   const thumbs = await cdp.eval(`document.querySelectorAll('canvas').length`);
   check("TN2: pdf.js nạp 2 file, render thumbnail (5 canvas)", thumbs >= 5, `canvas=${thumbs}`);
@@ -281,6 +300,9 @@ try {
   check("Sửa chữ: pdf.js nhận diện được các đoạn chữ trên trang", chunkCount >= 8, `chunks=${chunkCount}`);
   await cdp.shot("e2e-5a-edit-viewer.png");
 
+  const wm5 = await cdp.eval(`(() => { const root = document.querySelector('main > div:not(.hidden)'); const cb = root.querySelector('[data-watermark-panel="wm-edit"] [data-wm-enabled]'); return { present: !!cb, checked: cb ? cb.checked : null }; })()`);
+  check("Sửa chữ: có bật/tắt watermark khi xuất PDF, mặc định TẮT", wm5.present && wm5.checked === false, JSON.stringify(wm5));
+
   // Rê chuột lên dòng "Số CCCD" (dòng 6 của fixture: baseline y=660pt, chữ bắt đầu x=56pt) rồi bấm vào đó
   const layer = await cdp.eval(`document.querySelector('[data-layer="chunk-edit"]').getBoundingClientRect().toJSON()`);
   const pageHpt = 841.89;
@@ -331,6 +353,8 @@ try {
     !!selBox && Math.abs(selBox.top + selBox.height / 2 - clickY) < 16,
     selBox ? `top=${Math.round(selBox.top)}` : "không có khung chọn",
   );
+  const autofitGone = await cdp.eval(`document.querySelector('main > div:not(.hidden) #edit-autofit') === null`);
+  check("Sửa chữ: đã bỏ ô 'Tự thu cỡ chữ' khỏi biểu mẫu", autofitGone === true);
 
   /* ---------- Tiện ích thao tác ô soạn thảo WYSIWYG (giống người dùng bôi đen + bấm nút) ---------- */
   const setEditorHtml = (html) =>
@@ -384,9 +408,7 @@ try {
     check("Sửa chữ: áp dụng thay thế -> overlay hiện chữ mới + badge '1 thay đổi'", afterReplace.includes("1 thay đổi") && overlayHasNew);
     await cdp.shot("e2e-5b-replaced.png");
 
-    // 2) Mặc định tắt tự thu: chữ dài hơn vẫn giữ cỡ gốc 11pt + khung chọn bao trọn chữ mới
-    const autoFitDefault = await cdp.eval(`document.querySelector('main > div:not(.hidden) #edit-autofit')?.checked ?? null`);
-    check("Sửa chữ: mặc định tắt 'Tự thu cỡ chữ' sau khi áp dụng", autoFitDefault === false, `autoFit=${autoFitDefault}`);
+    // 2) Chữ dài hơn vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ) + khung chọn bao trọn chữ mới
     await setEditorHtml("Số CCCD: 001099999999 (bản mới)");
     await sleep(200);
     await clickActive("Cập nhật");
@@ -396,7 +418,7 @@ try {
       `Number([...document.querySelectorAll('main > div:not(.hidden) svg text')].pop()?.getAttribute('font-size') ?? 0)`,
     );
     check(
-      "Sửa chữ: chữ mới dài hơn nhưng mặc định vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ)",
+      "Sửa chữ: chữ mới dài hơn vẫn giữ đúng cỡ gốc 11pt (không tự thu nhỏ)",
       keepSize === 11 && keepOverlayFont > 9.5 && keepOverlayFont < 10.5,
       `size=${keepSize} overlayFontPx=${keepOverlayFont.toFixed(1)}`,
     );
@@ -416,23 +438,7 @@ try {
     );
     await cdp.shot("e2e-5i-selection-frame.png");
 
-    // 3) Tự thu cỡ chữ chỉ chạy khi tự tick
-    await cdp.eval(`(() => { const cb = document.querySelector('main > div:not(.hidden) #edit-autofit'); if (cb && !cb.checked) cb.click(); })()`);
-    await sleep(200);
-    await clickActive("Cập nhật");
-    await sleep(700);
-    const fitSize = await cdp.eval(`Number(document.querySelector('main > div:not(.hidden) #edit-size')?.value ?? 0)`);
-    const fitOverlayFont = await cdp.eval(
-      `Number([...document.querySelectorAll('main > div:not(.hidden) svg text')].pop()?.getAttribute('font-size') ?? 0)`,
-    );
-    const autoFitAfter = await cdp.eval(`document.querySelector('main > div:not(.hidden) #edit-autofit')?.checked ?? null`);
-    check(
-      "Sửa chữ: tick 'Tự thu cỡ chữ' -> tự thu 11pt → nhỏ hơn cho vừa dòng cũ, rồi tự tắt ô",
-      fitSize > 4 && fitSize < 10.5 && fitOverlayFont > 0 && fitOverlayFont < 10.5 * 1.2 && autoFitAfter === false,
-      `size=${fitSize} overlayFontPx=${fitOverlayFont.toFixed(1)} autoFit=${autoFitAfter}`,
-    );
-
-    // 4) Chỉnh cỡ chữ tay 12pt rồi Cập nhật -> giữ đúng 12pt (không bị thu về 4pt)
+    // 3) Chỉnh cỡ chữ tay 12pt rồi Cập nhật -> giữ đúng 12pt (không bị thu về 4pt)
     await cdp.eval(`(() => {
       const root = document.querySelector('main > div:not(.hidden)');
       const inp = root.querySelector('#edit-size');
@@ -617,6 +623,15 @@ try {
     "mở file 07-dong-bi-cat",
   );
   await sleep(700);
+  // Đưa khung xem về vị trí cuộn ban đầu (sau các bước thao tác trước, ô soạn thảo được focus có thể đã cuộn trang)
+  await cdp.eval(`(() => {
+    const layerEl = document.querySelector('main > div:not(.hidden) [data-layer="chunk-edit"]');
+    const scroller = layerEl ? layerEl.closest('.thin-scroll') : null;
+    if (scroller) scroller.scrollTop = 0;
+    const mainEl = document.querySelector('main');
+    if (mainEl) mainEl.scrollTop = 0;
+  })()`);
+  await sleep(300);
   const layer2 = await cdp.eval(`document.querySelector('[data-layer="chunk-edit"]').getBoundingClientRect().toJSON()`);
   const clickChunkAt = async (fx, fy) => {
     const x = Math.round(layer2.left + layer2.width * fx);
@@ -689,13 +704,13 @@ try {
   const regularResult = await cdp.eval(`(() => {
     const root = document.querySelector('main > div:not(.hidden)');
     const t = [...root.querySelectorAll('svg text')].find((el) => el.textContent.includes('TỔNG CỘNG'));
-    if (!t) return { weights: [], size: '', autoFit: null };
-    return { weights: [...t.querySelectorAll('tspan')].map((x) => x.getAttribute('font-weight')), size: root.querySelector('#edit-size')?.value ?? '', autoFit: root.querySelector('#edit-autofit')?.checked ?? null };
+    if (!t) return { weights: [], size: '' };
+    return { weights: [...t.querySelectorAll('tspan')].map((x) => x.getAttribute('font-weight')), size: root.querySelector('#edit-size')?.value ?? '' };
   })()`);
   check(
     "Sửa chữ (kiểu Word): dòng gốc in đậm -> không bôi đen gì + bấm B: CẢ ĐOẠN thành nét thường (400), giữ cỡ 14pt",
-    edAfterB.length > 0 && edAfterB.every((w) => w === "400") && regularResult.weights.length >= 1 && regularResult.weights.every((w) => w === "400") && regularResult.size === "14" && regularResult.autoFit === false,
-    `editor=${JSON.stringify(edAfterB)} overlay=${JSON.stringify(regularResult.weights)} size=${regularResult.size} autoFit=${regularResult.autoFit}`,
+    edAfterB.length > 0 && edAfterB.every((w) => w === "400") && regularResult.weights.length >= 1 && regularResult.weights.every((w) => w === "400") && regularResult.size === "14",
+    `editor=${JSON.stringify(edAfterB)} overlay=${JSON.stringify(regularResult.weights)} size=${regularResult.size}`,
   );
   await cdp.shot("e2e-5g-bold-off.png");
 

@@ -30,6 +30,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "publisher": "thinhnguyen190304",
+    "copyright": "Copyright (c) 2026 ThinhNguyen (MIT License)",
+    "homepage": "https://github.com/thinhnguyen190304/LocalFolio",
     "windows": {
       "nsis": {
         "installMode": "currentUser"
